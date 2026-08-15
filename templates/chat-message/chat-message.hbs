@@ -13,16 +13,23 @@
             <span>{{outcome.formulaLabel}}</span>
           </div>
         {{/if}}
+
         {{#if outcome.roll}}
           <div class="outcome-rolls">
             {{#if (eq outcome.type 'damage') }}
               {{#each outcome.roll.terms as |term|}}
                 {{#each term.results as |result|}}
                   <div class="outcome-roll-result">
-                    <div class="outime-roll-term">d{{term.faces}}</div>
-                    <div class="outcome-roll {{printIf (gte result.result 4) 'gambit'}} {{printIf (gte result.result 8) 'strong-gambit'}}" title="{{printIf (gte result.result 4) (localize 'MB.Actor.Gambit')}} {{printIf (gte result.result 8) (localize 'MB.Actor.StrongGambit')}}">
-                      <span>{{result.result}}</span>
-                    </div>
+                    <div class="outcome-roll-term">d{{term.faces}}</div>
+                    
+                    {{#if (gte result.result 8)}}
+                      <div class="outcome-roll strong-gambit"> {{result.result}} </div>
+                    {{else if (gte result.result 4)}}
+                      <div class="outcome-roll gambit"> {{result.result}} </div>
+                    {{else}}
+                      <div class="outcome-roll"> {{result.result}} </div>
+                    {{/if}}
+
                   </div>
                 {{/each}}
               {{/each}}
@@ -33,6 +40,7 @@
             {{/if}}
           </div>
         {{/if}}
+
         {{#if outcome.formulaNumber}}
           <div class="outcome-roll">
             <span>{{outcome.formulaNumber}}</span>

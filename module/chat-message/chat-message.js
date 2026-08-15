@@ -16,6 +16,10 @@ export class MBChatMessage extends ChatMessage {
 
       const actor = ChatMessage.getSpeakerActor(this.speaker);
 
+      html.querySelectorAll("div.outcome-roll").forEach(el => {
+          el.addEventListener("click", event => this.#onDiceClick(event));
+      });
+
       if (actor?.sheet?.isEditable) {
         html.querySelectorAll("a.inline-roll").forEach(el => {
           el.addEventListener("click", event => this.#onInlineRollClick(event));
@@ -40,6 +44,38 @@ export class MBChatMessage extends ChatMessage {
     const actor = ChatMessage.getSpeakerActor(this.speaker);
 
     return (actor?.sheet?.isEditable) ? actorInlineRollAction(actor, this.#getOnlineRollData(event)) : null;
+  }
+
+
+  /**
+   * 
+   * @param {*} target is an html outcome-roll div element
+   * this function cycles between the outcome-roll states: "Default (none) -> used-gambit -> Boost -> Damage -> Default (none)"
+   */
+  async #cycleDiceStyleState(target){
+    if(target.classList.contains("used-gambit")){
+      target.classList.remove("used-gambit");
+      target.classList.add("boost-gambit");
+    }
+    else if(target.classList.contains("boost-gambit")){
+      target.classList.remove("boost-gambit");
+      target.classList.add("damage");
+    }
+    else if(target.classList.contains("damage")){
+      target.classList.remove("damage");
+    }
+    else { //default (none) state
+      target.classList.add("used-gambit");
+    }
+
+    //TERRIBLE CODE BUT I DON'T WANT TO REFACTOR CODE THAT AIN'T MINE
+    //basically just updates the server side message using html from client:
+    const content = target.closest("form.grid")?.outerHTML;
+    this.update({ content });
+  }
+
+  async #onDiceClick(event) {
+    this.#cycleDiceStyleState(event.target);
   }
 
   async #onButtonClick(event) {

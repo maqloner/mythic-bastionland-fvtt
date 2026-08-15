@@ -10,8 +10,11 @@
   --title-font-family: 'AnglicanText Regular';
   --text-font-family: 'TeXGyreSchola';
   --secondary-text-font-family: 'DeliciousHandrawn Regular';
-  --green: #52345d;
-  --orange: #5c1319;
+  --purple: #52345d;
+  --green: #00662a;
+  --maroon: #5c1319;
+  --red: #df0000;
+  --used: #2c2c2c;
 }
 
 @font-face {
@@ -802,12 +805,29 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  transition-duration: 0.2s;
+  cursor: pointer;
+}
+.mythic-bastionland.chat-message .message-content .outcome .outcome-roll:hover {
+  filter:brightness(80%)
 }
 .mythic-bastionland.chat-message .message-content .outcome .outcome-roll.gambit {
-  background-color: var(--green);
+  background-color: var(--purple);
 }
 .mythic-bastionland.chat-message .message-content .outcome .outcome-roll.strong-gambit {
-  background-color: var(--orange);
+  background-color: var(--maroon);
+}
+.mythic-bastionland.chat-message .message-content .outcome .outcome-roll.used-gambit {
+  background-color: var(--used);
+  filter: blur(1px);
+}
+.mythic-bastionland.chat-message .message-content .outcome .outcome-roll.boost-gambit { 
+  background-color: var(--green);
+  border-radius: 20px;
+}
+.mythic-bastionland.chat-message .message-content .outcome .outcome-roll.damage {
+  background-color: var(--red);
+  border-radius: 1px;
 }
 .mythic-bastionland.chat-message .message-content .outcome .chat-message-button {
   width: auto;
